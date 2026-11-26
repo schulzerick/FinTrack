@@ -5,10 +5,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -102,39 +105,65 @@ fun App(driverFactory: DatabaseDriverFactory) {
 
         var showGoalForm by remember { mutableStateOf(false) }
 
+        var selectedTab by remember { mutableIntStateOf(0) }
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp)
-        ){
+        Column(modifier = Modifier.fillMaxSize()) {
 
-            Text("Ingresos: ${summaryState.income}")
-            Text("Gastos: ${summaryState.expense}")
-            Text("Balance: ${summaryState.balance}")
-
-            Button(onClick = { showForm = true}) {
-                Text("Nuevo movimiento")
+            TabRow(selectedTabIndex = selectedTab) {
+                Tab(
+                    selected = selectedTab == 0,
+                    onClick = { selectedTab = 0 },
+                    text = { Text("Movimientos") },
+                )
+                Tab(
+                    selected = selectedTab == 1,
+                    onClick = {  selectedTab = 1 },
+                    text = { Text( "Presupuestos" ) },
+                )
+                Tab(
+                    selected = selectedTab == 2,
+                    onClick = { selectedTab = 2 },
+                    text = { Text("Metas") },
+                )
             }
 
-            TransactionList(transactionState.items, modifier = Modifier.weight(1f))
+            Column(modifier = Modifier.weight(1f).padding(16.dp)) {
+                when (selectedTab) {
+                    0 -> {
+                        Text("Ingresos: ${summaryState.income}")
+                        Text("Gastos: ${summaryState.expense}")
+                        Text("Balance: ${summaryState.balance}")
 
-            Button(onClick = { showBudgetForm = true }) {
-                Text("Nuevo presupuesto")
+                        Button(onClick = { showForm = true}) {
+                            Text("Nuevo movimiento")
+                        }
+
+                        TransactionList(transactionState.items, modifier = Modifier.weight(1f))
+                    }
+                    1 -> {
+                        Button(onClick = { showBudgetForm = true }) {
+                            Text("Nuevo presupuesto")
+                        }
+
+                        BudgetList(budgetState.items, modifier = Modifier.weight(1f))
+
+                    }
+                    2 -> {
+                        Button(onClick = {showGoalForm = true}){
+                            Text("Nueva meta")
+                        }
+
+                        GoalList(goalState.items, modifier = Modifier.weight(1f))
+
+                    }
+                }
             }
-
-            BudgetList(budgetState.items, modifier = Modifier.weight(1f))
-
-            Button(onClick = {showGoalForm = true}){
-                Text("Nueva meta")
-            }
-
-            GoalList(goalState.items, modifier = Modifier.weight(1f))
-
         }
 
 
-        if(showForm){
+
+
+            if(showForm){
             TransactionFormDialog(
                 state = formState,
                 onAmountChange = formViewModel::onAmountChange,
