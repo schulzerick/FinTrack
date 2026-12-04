@@ -9,10 +9,12 @@ import com.estudo.fintrack.presentation.GoalItemUi
 
 @Composable
 
-fun GoalList (items: List<GoalItemUi>, modifier: Modifier){
+fun GoalList (items: List<GoalItemUi>, onContribute: (Long) -> Unit, onDelete: (Long) -> Unit ,modifier: Modifier){
     LazyColumn(modifier = modifier) {
         items(items, key = {it.id}) {
-                item -> GoalRow(item)
+                item -> GoalRow(item,
+            onContribute = { onContribute(item.id) },
+            onDelete =  { onDelete(item.id)})
             HorizontalDivider()
         }
     }

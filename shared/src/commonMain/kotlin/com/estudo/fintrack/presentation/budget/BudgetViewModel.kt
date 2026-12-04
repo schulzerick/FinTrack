@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlin.time.Clock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
@@ -51,4 +52,8 @@ class BudgetViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = BudgetUiState(emptyList()),
     )
+
+   fun delete(id: Long){
+        viewModelScope.launch { budgetRepository.delete(id)}
+    }
 }

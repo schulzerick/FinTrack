@@ -2,53 +2,38 @@ package com.estudo.fintrack.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.estudo.fintrack.domain.model.MovementType
+import com.estudo.fintrack.domain.model.MonthKey
 import com.estudo.fintrack.domain.model.Transaction
 import com.estudo.fintrack.domain.repository.TransactionRepository
 import com.estudo.fintrack.domain.usecase.CalculateMonthlySummaryUseCase
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
-import kotlinx.datetime.LocalDate
 
-class SummaryViewModel (private val repository: TransactionRepository): ViewModel() {
+class SummaryViewModel(
+    private val repository: TransactionRepository,
+    private val monthSelection: MonthSelection,
+) : ViewModel() {
 
-
-    fun addTestExpense() {
-        viewModelScope.launch {
-            repository.add(Transaction
-                (0, 1000, MovementType.EXPENSE,
-                2, LocalDate(2026, 10, 6)))
-        }
-    }
-
-    val uiState: StateFlow<SummaryUiState> = repository.observeAll()
-        .map { transactions -> buildState(transactions) }
+    val uiState: StateFlow<SummaryUiState> = combine(
+        repository.observeAll(),
+        monthSelection.month,
+    ) { transactions, month -> buildState(transactions, month) }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = buildState(emptyList()),
+            initialValue = buildState(emptyList(), monthSelection.month.value),
         )
 
+    private fun buildState(transactions: List<Transaction>, month: MonthKey): SummaryUiState {
 
-    private fun buildState(transactions: List<Transaction>): SummaryUiState{
-
-        val summary = CalculateMonthlySummaryUseCase()(transactions)
-
-        val income = formatCents(summary.totalIncomeCents)
-        val expense = formatCents(summary.totalExpenseCents)
-        val balance = formatCents(summary.balance)
+        val summary = CalculateMonthlySummaryUseCase()(transactions, month)
 
         return SummaryUiState(
-            income = income,
-            expense = expense,
-            balance = balance,
+            income = formatCents(summary.totalIncomeCents),
+            expense = formatCents(summary.totalExpenseCents),
+            balance = formatCents(summary.balance),
         )
-
     }
 }

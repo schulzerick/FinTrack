@@ -8,13 +8,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.estudo.fintrack.presentation.GoalItemUi
 
 @Composable
-fun GoalRow(item: GoalItemUi) {
+fun GoalRow(item: GoalItemUi, onContribute: () -> Unit, onDelete: () -> Unit) {
 
     val color = if(item.complete){
         MaterialTheme.colorScheme.primary
@@ -48,5 +49,14 @@ fun GoalRow(item: GoalItemUi) {
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 4.dp),
             )
+
+            Row {
+                TextButton(onClick = onContribute) {
+                    Text("Aportar")
+                }
+                TextButton(onClick = onDelete) {
+                    Text("Borrar")
+                }
+            }
         }
 }

@@ -9,10 +9,10 @@ import com.estudo.fintrack.presentation.BudgetItemUi
 
 @Composable
 
-fun BudgetList (items: List<BudgetItemUi>, modifier: Modifier){
+fun BudgetList (items: List<BudgetItemUi>, onDelete: (Long) -> Unit,modifier: Modifier){
     LazyColumn(modifier = modifier) {
         items(items, key = {it.id}) {
-                item -> BudgetRow(item)
+                item -> BudgetRow(item, onDelete = { onDelete(item.id) })
             HorizontalDivider()
         }
     }

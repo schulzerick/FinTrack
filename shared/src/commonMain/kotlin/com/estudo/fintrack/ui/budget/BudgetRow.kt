@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -16,7 +17,7 @@ import com.estudo.fintrack.domain.model.BudgetLevel
 import com.estudo.fintrack.presentation.BudgetItemUi
 
 @Composable
-fun BudgetRow(item: BudgetItemUi) {
+fun BudgetRow(item: BudgetItemUi, onDelete: () -> Unit) {
 
     val color = when(item.level){
         BudgetLevel.OK -> MaterialTheme.colorScheme.primary
@@ -24,21 +25,27 @@ fun BudgetRow(item: BudgetItemUi) {
         BudgetLevel.EXCEEDED -> MaterialTheme.colorScheme.error
     }
 
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(item.categoryName, style = MaterialTheme.typography.bodyLarge)
-                Text("${item.spent} / ${item.limit}", color = color)
-            }
-
-            LinearProgressIndicator(
-                progress = {item.progress},
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                color = color,
-            )
+            Text(item.categoryName, style = MaterialTheme.typography.bodyLarge)
+            Text("${item.spent} / ${item.limit}", color = color)
         }
+
+        LinearProgressIndicator(
+            progress = {item.progress},
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            color = color,
+        )
+
+
+        TextButton(onClick = onDelete) {
+            Text("Borrar")
+        }
+
+    }
 }

@@ -33,10 +33,14 @@ import com.estudo.fintrack.ui.TransactionFormDialog
 import com.estudo.fintrack.ui.TransactionList
 import com.estudo.fintrack.presentation.BudgetFormViewModel
 import com.estudo.fintrack.presentation.BudgetViewModel
+import com.estudo.fintrack.presentation.GoalContributeViewModel
 import com.estudo.fintrack.presentation.GoalFormViewModel
+import com.estudo.fintrack.presentation.MonthSelection
 import com.estudo.fintrack.presentation.SavingsGoalViewModel
 import com.estudo.fintrack.ui.BudgetFormDialog
 import com.estudo.fintrack.ui.BudgetList
+import com.estudo.fintrack.ui.ConfirmDialog
+import com.estudo.fintrack.ui.ContributeDialog
 import com.estudo.fintrack.ui.GoalFormDialog
 import com.estudo.fintrack.ui.GoalList
 
@@ -72,8 +76,10 @@ fun App(driverFactory: DatabaseDriverFactory) {
             SeedDefaultCategoriesUseCase(categoryRepository)()
         }
 
-        val summaryViewModel = viewModel { SummaryViewModel(transactionRepository) }
-        val transactionViewModel = viewModel { TransactionViewModel(transactionRepository) }
+        val monthSelection = remember { MonthSelection() }
+
+        val summaryViewModel = viewModel { SummaryViewModel(transactionRepository, monthSelection) }
+        val transactionViewModel = viewModel { TransactionViewModel(transactionRepository, monthSelection) }
 
         val summaryState by summaryViewModel.uiState.collectAsStateWithLifecycle()
         val transactionState by transactionViewModel.uiState.collectAsStateWithLifecycle()
@@ -107,6 +113,16 @@ fun App(driverFactory: DatabaseDriverFactory) {
 
         var selectedTab by remember { mutableIntStateOf(0) }
 
+        var deletingBudgetId by remember {mutableStateOf<Long?>(null)}
+        var deletingGoalId by remember {mutableStateOf<Long?>(null)}
+
+
+        val contributeViewModel = viewModel { GoalContributeViewModel(savingsGoalRepository) }
+        val contributeState by contributeViewModel.state.collectAsStateWithLifecycle()
+        var contributingGoalId by remember { mutableStateOf<Long?>(null) }
+
+
+
         Column(modifier = Modifier.fillMaxSize()) {
 
             TabRow(selectedTabIndex = selectedTab) {
@@ -125,7 +141,11 @@ fun App(driverFactory: DatabaseDriverFactory) {
                     onClick = { selectedTab = 2 },
                     text = { Text("Metas") },
                 )
+
+
             }
+
+
 
             Column(modifier = Modifier.weight(1f).padding(16.dp)) {
                 when (selectedTab) {
@@ -145,7 +165,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
                             Text("Nuevo presupuesto")
                         }
 
-                        BudgetList(budgetState.items, modifier = Modifier.weight(1f))
+                        BudgetList(budgetState.items, onDelete = { id -> deletingBudgetId  = id},modifier = Modifier.weight(1f))
 
                     }
                     2 -> {
@@ -153,7 +173,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
                             Text("Nueva meta")
                         }
 
-                        GoalList(goalState.items, modifier = Modifier.weight(1f))
+                        GoalList(goalState.items, onContribute = { id -> contributingGoalId = id },onDelete = {id -> deletingGoalId = id},modifier = Modifier.weight(1f))
 
                     }
                 }
@@ -175,6 +195,21 @@ fun App(driverFactory: DatabaseDriverFactory) {
             )
         }
 
+
+
+        val goalId = contributingGoalId
+        if (goalId != null) {
+            val goalName = goalState.items.find { it.id == goalId }?.name ?: ""
+            ContributeDialog(
+                goalName = goalName,
+                state = contributeState,
+                onAmountChange = contributeViewModel::onAmountChange,
+                onSave = { contributeViewModel.save(goalId) { contributingGoalId = null } },
+                onDismiss = { contributingGoalId = null },
+            )
+        }
+
+
         if (showBudgetForm) {
             BudgetFormDialog(
                 state = budgetFormState,
@@ -192,6 +227,34 @@ fun App(driverFactory: DatabaseDriverFactory) {
                 onTargetChange = goalFormViewModel::onTargetChange,
                 onSave = { goalFormViewModel.save { showGoalForm = false } },
                 onDismiss = { showGoalForm = false },
+            )
+        }
+
+        val budgetToDelete = deletingBudgetId
+        if (budgetToDelete != null) {
+            val name = budgetState.items.find { it.id == budgetToDelete }?.categoryName ?: ""
+            ConfirmDialog(
+                title = "Borrar presupuesto",
+                message =  "¿Borrar el presupuesto de $name?",
+                onConfirm = {
+                    budgetViewModel.delete(budgetToDelete)
+                    deletingBudgetId = null
+                },
+                onDismiss = { deletingBudgetId = null },
+            )
+        }
+
+        val goalToDelete = deletingGoalId
+        if (goalToDelete != null) {
+            val name = goalState.items.find { it.id == goalToDelete }?.name ?: ""
+            ConfirmDialog(
+                title = "Borrar meta",
+                message = "¿Borrar la meta $name? Se perderá lo ahorrado.",
+                onConfirm = {
+                    goalViewModel.delete(goalToDelete)
+                    deletingGoalId = null
+                },
+                onDismiss = { deletingGoalId = null },
             )
         }
 
