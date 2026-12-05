@@ -7,4 +7,6 @@ interface TransactionRepository {
 
     fun observeAll(): Flow<List<Transaction>>
     suspend fun add(transaction: Transaction)
+
+    suspend fun delete(id: Long)
 }

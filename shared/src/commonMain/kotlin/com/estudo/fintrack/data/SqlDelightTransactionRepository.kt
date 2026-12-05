@@ -27,4 +27,10 @@ class SqlDelightTransactionRepository(private val database: FinTrackDatabase): T
         }
 
     }
+
+    override suspend fun delete(id: Long) {
+        withContext(Dispatchers.Default) {
+            database.transactionEntityQueries.delete(id)
+        }
+    }
 }

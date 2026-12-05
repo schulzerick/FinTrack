@@ -10,10 +10,11 @@ import com.estudo.fintrack.presentation.TransactionItemUi
 
 @Composable
 
-fun TransactionList (items: List<TransactionItemUi>, modifier: Modifier){
+fun TransactionList (items: List<TransactionItemUi>, modifier: Modifier,
+                     onDelete: (Long) -> Unit){
     LazyColumn(modifier = modifier) {
         items(items, key = {it.id}) {
-            item -> TransactionRow(item)
+            item -> TransactionRow(item, onDelete = {onDelete(item.id)})
             HorizontalDivider()
         }
     }

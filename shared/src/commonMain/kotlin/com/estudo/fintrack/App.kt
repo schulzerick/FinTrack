@@ -37,12 +37,14 @@ import com.estudo.fintrack.presentation.GoalContributeViewModel
 import com.estudo.fintrack.presentation.GoalFormViewModel
 import com.estudo.fintrack.presentation.MonthSelection
 import com.estudo.fintrack.presentation.SavingsGoalViewModel
+import com.estudo.fintrack.presentation.toLabel
 import com.estudo.fintrack.ui.BudgetFormDialog
 import com.estudo.fintrack.ui.BudgetList
 import com.estudo.fintrack.ui.ConfirmDialog
 import com.estudo.fintrack.ui.ContributeDialog
 import com.estudo.fintrack.ui.GoalFormDialog
 import com.estudo.fintrack.ui.GoalList
+import com.estudo.fintrack.ui.MonthSelector
 
 
 @Composable
@@ -115,13 +117,14 @@ fun App(driverFactory: DatabaseDriverFactory) {
 
         var deletingBudgetId by remember {mutableStateOf<Long?>(null)}
         var deletingGoalId by remember {mutableStateOf<Long?>(null)}
+        var deletingTransactionId by remember { mutableStateOf<Long?>(null) }
 
 
         val contributeViewModel = viewModel { GoalContributeViewModel(savingsGoalRepository) }
         val contributeState by contributeViewModel.state.collectAsStateWithLifecycle()
         var contributingGoalId by remember { mutableStateOf<Long?>(null) }
 
-
+        val month by monthSelection.month.collectAsStateWithLifecycle()
 
         Column(modifier = Modifier.fillMaxSize()) {
 
@@ -150,6 +153,12 @@ fun App(driverFactory: DatabaseDriverFactory) {
             Column(modifier = Modifier.weight(1f).padding(16.dp)) {
                 when (selectedTab) {
                     0 -> {
+                        MonthSelector(
+                            label = month.toLabel(),
+                            onPrevious = monthSelection::previous,
+                            onNext = monthSelection::next,
+                        )
+
                         Text("Ingresos: ${summaryState.income}")
                         Text("Gastos: ${summaryState.expense}")
                         Text("Balance: ${summaryState.balance}")
@@ -158,7 +167,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
                             Text("Nuevo movimiento")
                         }
 
-                        TransactionList(transactionState.items, modifier = Modifier.weight(1f))
+                        TransactionList(transactionState.items, modifier = Modifier.weight(1f), onDelete = {id -> deletingTransactionId = id})
                     }
                     1 -> {
                         Button(onClick = { showBudgetForm = true }) {
@@ -183,7 +192,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
 
 
 
-            if(showForm){
+        if(showForm){
             TransactionFormDialog(
                 state = formState,
                 onAmountChange = formViewModel::onAmountChange,
@@ -258,7 +267,22 @@ fun App(driverFactory: DatabaseDriverFactory) {
             )
         }
 
-
-
+        val transactionToDelete = deletingTransactionId
+        if(transactionToDelete != null){
+            val item = transactionState.items.find {
+                it.id == transactionToDelete }
+            ConfirmDialog(
+                title = "borrar movimiento",
+                message = "\"¿Borrar el movimiento \${item?.title} de \${item?.amount}?",
+                onConfirm = {
+                    transactionViewModel.delete(transactionToDelete)
+                    deletingTransactionId = null
+                },
+                onDismiss = {deletingGoalId = null},
+            )
+        }
     }
+
+
+
 }

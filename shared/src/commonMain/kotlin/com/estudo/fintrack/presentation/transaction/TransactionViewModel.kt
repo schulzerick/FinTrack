@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 class TransactionViewModel(private val repository: TransactionRepository,
                            private val monthSelection: MonthSelection): ViewModel() {
@@ -26,5 +27,9 @@ class TransactionViewModel(private val repository: TransactionRepository,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = TransactionUiState(emptyList()),
         )
+
+    fun delete(id: Long){
+        viewModelScope.launch { repository.delete(id)}
+    }
 
 }

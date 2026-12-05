@@ -13,3 +13,6 @@ SELECT * FROM TransactionEntity ORDER BY date DESC, id DESC;
 insert:
 INSERT INTO TransactionEntity (amountCents, type, categoryId, date, note)
 VALUES (?, ?, ?, ?, ?);
+
+delete:
+DELETE FROM TransactionEntity WHERE id = ?;
