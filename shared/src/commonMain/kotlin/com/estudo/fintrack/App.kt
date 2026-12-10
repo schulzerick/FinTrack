@@ -33,6 +33,7 @@ import com.estudo.fintrack.ui.TransactionFormDialog
 import com.estudo.fintrack.ui.TransactionList
 import com.estudo.fintrack.presentation.BudgetFormViewModel
 import com.estudo.fintrack.presentation.BudgetViewModel
+import com.estudo.fintrack.presentation.ExpensesChartViewModel
 import com.estudo.fintrack.presentation.GoalContributeViewModel
 import com.estudo.fintrack.presentation.GoalFormViewModel
 import com.estudo.fintrack.presentation.MonthSelection
@@ -42,6 +43,7 @@ import com.estudo.fintrack.ui.BudgetFormDialog
 import com.estudo.fintrack.ui.BudgetList
 import com.estudo.fintrack.ui.ConfirmDialog
 import com.estudo.fintrack.ui.ContributeDialog
+import com.estudo.fintrack.ui.ExpenseBars
 import com.estudo.fintrack.ui.GoalFormDialog
 import com.estudo.fintrack.ui.GoalList
 import com.estudo.fintrack.ui.MonthSelector
@@ -124,6 +126,11 @@ fun App(driverFactory: DatabaseDriverFactory) {
         val contributeState by contributeViewModel.state.collectAsStateWithLifecycle()
         var contributingGoalId by remember { mutableStateOf<Long?>(null) }
 
+        val chartViewModel = viewModel {
+            ExpensesChartViewModel(transactionRepository, categoryRepository, monthSelection)
+        }
+        val chartState by chartViewModel.uiState.collectAsStateWithLifecycle()
+
         val month by monthSelection.month.collectAsStateWithLifecycle()
 
         Column(modifier = Modifier.fillMaxSize()) {
@@ -143,6 +150,12 @@ fun App(driverFactory: DatabaseDriverFactory) {
                     selected = selectedTab == 2,
                     onClick = { selectedTab = 2 },
                     text = { Text("Metas") },
+                )
+
+                Tab(
+                    selected = selectedTab == 3,
+                    onClick = { selectedTab = 3 },
+                    text = { Text("Gráfico") },
                 )
 
 
@@ -184,6 +197,16 @@ fun App(driverFactory: DatabaseDriverFactory) {
 
                         GoalList(goalState.items, onContribute = { id -> contributingGoalId = id },onDelete = {id -> deletingGoalId = id},modifier = Modifier.weight(1f))
 
+                    }
+
+                    3 -> {
+                        MonthSelector(
+                            label = month.toLabel(),
+                            onPrevious = monthSelection::previous,
+                            onNext = monthSelection::next,
+                        )
+
+                        ExpenseBars(chartState.items, modifier = Modifier.weight(1f))
                     }
                 }
             }
