@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
@@ -48,6 +50,7 @@ import com.estudo.fintrack.ui.ExpenseBars
 import com.estudo.fintrack.ui.GoalFormDialog
 import com.estudo.fintrack.ui.GoalList
 import com.estudo.fintrack.ui.MonthSelector
+import com.estudo.fintrack.ui.SummaryScreen
 import com.estudo.fintrack.ui.theme.FinTrackTheme
 
 
@@ -140,46 +143,28 @@ fun App(driverFactory: DatabaseDriverFactory) {
 
             Column(modifier = Modifier.fillMaxSize()) {
 
-                TabRow(selectedTabIndex = selectedTab) {
-                    Tab(
-                        selected = selectedTab == 0,
-                        onClick = { selectedTab = 0 },
-                        text = { Text("Movimientos") },
-                    )
-                    Tab(
-                        selected = selectedTab == 1,
-                        onClick = {  selectedTab = 1 },
-                        text = { Text( "Presupuestos" ) },
-                    )
-                    Tab(
-                        selected = selectedTab == 2,
-                        onClick = { selectedTab = 2 },
-                        text = { Text("Metas") },
-                    )
-
-                    Tab(
-                        selected = selectedTab == 3,
-                        onClick = { selectedTab = 3 },
-                        text = { Text("Gráfico") },
-                    )
-
-
-                }
-
 
 
                 Column(modifier = Modifier.weight(1f).padding(16.dp)) {
                     when (selectedTab) {
-                        0 -> {
+
+                        0 ->{
+                            SummaryScreen(
+                                monthLabel = month.toLabel(),
+                                summary = summaryState,
+                                categoryBars = chartState.items,
+                                onPreviousMonth = monthSelection::previous,
+                                onNextMonth = monthSelection::next
+                            )
+                        }
+
+                        1 -> {
                             MonthSelector(
                                 label = month.toLabel(),
                                 onPrevious = monthSelection::previous,
                                 onNext = monthSelection::next,
                             )
 
-                            Text("Ingresos: ${summaryState.income}")
-                            Text("Gastos: ${summaryState.expense}")
-                            Text("Balance: ${summaryState.balance}")
 
                             Button(onClick = { showForm = true}) {
                                 Text("Nuevo movimiento")
@@ -187,7 +172,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
 
                             TransactionList(transactionState.items, modifier = Modifier.weight(1f), onDelete = {id -> deletingTransactionId = id})
                         }
-                        1 -> {
+                        2 -> {
                             Button(onClick = { showBudgetForm = true }) {
                                 Text("Nuevo presupuesto")
                             }
@@ -195,7 +180,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
                             BudgetList(budgetState.items, onDelete = { id -> deletingBudgetId  = id},modifier = Modifier.weight(1f))
 
                         }
-                        2 -> {
+                        3 -> {
                             Button(onClick = {showGoalForm = true}){
                                 Text("Nueva meta")
                             }
@@ -204,17 +189,40 @@ fun App(driverFactory: DatabaseDriverFactory) {
 
                         }
 
-                        3 -> {
-                            MonthSelector(
-                                label = month.toLabel(),
-                                onPrevious = monthSelection::previous,
-                                onNext = monthSelection::next,
-                            )
-
-                            ExpenseBars(chartState.items, modifier = Modifier.weight(1f))
-                        }
                     }
                 }
+
+                NavigationBar {
+                    NavigationBarItem(
+                        selected = selectedTab == 0,
+                        onClick = {selectedTab = 0},
+                        icon = {Text("▤")},
+                        label = {Text("Resumen")}
+                    )
+
+                    NavigationBarItem(
+                        selected = selectedTab == 1,
+                        onClick = {selectedTab = 1},
+                        icon = {Text("▤")},
+                        label = {Text("Movimientos")}
+                    )
+                    NavigationBarItem(
+                        selected = selectedTab == 2,
+                        onClick = {selectedTab = 2},
+                        icon = {Text("▤")},
+                        label = {Text("Presupuestos")}
+                    )
+                    NavigationBarItem(
+                        selected = selectedTab == 3,
+                        onClick = {selectedTab = 3},
+                        icon = {Text("▤")},
+                        label = {Text("Metas")}
+                    )
+
+
+                }
+
+
             }
 
 
@@ -278,6 +286,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
                         deletingBudgetId = null
                     },
                     onDismiss = { deletingBudgetId = null },
+
                 )
             }
 
@@ -300,13 +309,14 @@ fun App(driverFactory: DatabaseDriverFactory) {
                 val item = transactionState.items.find {
                     it.id == transactionToDelete }
                 ConfirmDialog(
-                    title = "borrar movimiento",
-                    message = "\"¿Borrar el movimiento \${item?.title} de \${item?.amount}?",
+                    title = "Borrar movimiento",
+                    message = "¿Borrar el movimiento ${item?.title} de ${item?.amount}?",
                     onConfirm = {
                         transactionViewModel.delete(transactionToDelete)
                         deletingTransactionId = null
                     },
-                    onDismiss = {deletingGoalId = null},
+                    onDismiss = {deletingTransactionId = null},
+
                 )
             }
         }

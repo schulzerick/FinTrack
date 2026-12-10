@@ -1,6 +1,8 @@
 package com.estudo.fintrack.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,13 +22,23 @@ fun ExpenseBars(items: List<ExpenseBarUi>, modifier: Modifier){
         LazyColumn(modifier = modifier){
             items(items){item ->
                 Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                    Text(item.categoryName)
-                    Text(item.amount)
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ){
+                        Text(item.categoryName)
+                        Text(item.amount)
+                    }
+
+                    LinearProgressIndicator(
+                        progress = {item.fraction},
+                        modifier = Modifier.fillMaxWidth()
+                            .padding(top = 4.dp),
+                    )
+
                 }
-                LinearProgressIndicator(
-                    progress = {item.fraction},
-                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
-                )
+
             }
         }
     }

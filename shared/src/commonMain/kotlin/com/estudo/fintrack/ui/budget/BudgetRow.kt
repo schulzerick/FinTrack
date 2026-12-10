@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3
+import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,27 +27,35 @@ fun BudgetRow(item: BudgetItemUi, onDelete: () -> Unit) {
         BudgetLevel.EXCEEDED -> MaterialTheme.colorScheme.error
     }
 
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(item.categoryName, style = MaterialTheme.typography.bodyLarge)
-            Text("${item.spent} / ${item.limit}", color = color)
+    Card(modifier = Modifier.fillMaxWidth())
+    {
+        Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+            {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(item.categoryName, style = MaterialTheme.typography.bodyLarge)
+                    Text("${item.spent} / ${item.limit}", color = color)
+                }
+
+                LinearProgressIndicator(
+                    progress = {item.progress},
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    color = color,
+                )
+
+
+                TextButton(onClick = onDelete) {
+                    Text("Borrar")
+                }
+
+            }
+
+
         }
-
-        LinearProgressIndicator(
-            progress = {item.progress},
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            color = color,
-        )
-
-
-        TextButton(onClick = onDelete) {
-            Text("Borrar")
-        }
-
     }
+
+
+
 }

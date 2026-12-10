@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,13 +23,13 @@ fun GoalRow(item: GoalItemUi, onContribute: () -> Unit, onDelete: () -> Unit) {
     }else{
         MaterialTheme.colorScheme.secondary
     }
-
+    Card(modifier = Modifier.fillMaxWidth()) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)
+            modifier = Modifier.fillMaxWidth().padding(16.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.End
             ) {
                 Text(item.name, style = MaterialTheme.typography.bodyLarge)
                 Text("${item.saved} / ${item.target}", color = color)
@@ -59,4 +60,6 @@ fun GoalRow(item: GoalItemUi, onContribute: () -> Unit, onDelete: () -> Unit) {
                 }
             }
         }
+    }
+
 }
