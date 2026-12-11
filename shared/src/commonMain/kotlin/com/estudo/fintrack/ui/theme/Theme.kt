@@ -57,6 +57,7 @@ fun FinTrackTheme(
 ) {
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
+        typography = FinTypography,
         content = content,
     )
 }

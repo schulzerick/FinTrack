@@ -94,7 +94,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
             val monthSelection = remember { MonthSelection() }
 
             val summaryViewModel = viewModel { SummaryViewModel(transactionRepository, monthSelection) }
-            val transactionViewModel = viewModel { TransactionViewModel(transactionRepository, monthSelection) }
+            val transactionViewModel = viewModel { TransactionViewModel(transactionRepository, categoryRepository, monthSelection) }
 
             val summaryState by summaryViewModel.uiState.collectAsStateWithLifecycle()
             val transactionState by transactionViewModel.uiState.collectAsStateWithLifecycle()
