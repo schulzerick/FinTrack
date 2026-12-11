@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -31,10 +32,11 @@ fun ExpenseBars(items: List<ExpenseBarUi>, modifier: Modifier){
                         Text(item.amount)
                     }
 
-                    LinearProgressIndicator(
-                        progress = {item.fraction},
+                    ProgressBar(
+                        progress = item.fraction,
                         modifier = Modifier.fillMaxWidth()
                             .padding(top = 4.dp),
+                        color = MaterialTheme.colorScheme.primary
                     )
 
                 }

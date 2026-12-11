@@ -40,9 +40,9 @@ fun BudgetRow(item: BudgetItemUi, onDelete: () -> Unit) {
                 Text("${item.spent} / ${item.limit}", color = color)
             }
 
-            LinearProgressIndicator(
-                progress = { item.progress },
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            ProgressBar(
+                progress = item.progress ,
+                modifier = Modifier.padding(top = 8.dp),
                 color = color,
             )
 
