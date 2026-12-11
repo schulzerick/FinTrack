@@ -26,14 +26,16 @@ class ExpensesChartViewModel(
 
         val expenses = calculateExpenses(transactions, month)
 
-        // La lista viene ordenada de mayor a menor: la primera es la más grande
-        val biggest = expenses.firstOrNull()?.totalCents ?: 0
+        // La barra mide el peso de cada categoría sobre el gasto total del mes
+        val total = expenses.sumOf { it.totalCents }
 
         val bars = expenses.map { expense ->
+            val share = expense.totalCents.toFloat() / total
             ExpenseBarUi(
                 categoryName = categories.find { it.id == expense.categoryId }?.name ?: "Sin categoría",
                 amount = formatCents(expense.totalCents),
-                fraction = expense.totalCents.toFloat() / biggest,
+                fraction = share,
+                percent = "${(share * 100).toInt()} %",
             )
         }
 

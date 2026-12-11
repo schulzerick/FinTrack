@@ -53,6 +53,7 @@ import com.estudo.fintrack.ui.GoalFormDialog
 import com.estudo.fintrack.ui.GoalList
 import com.estudo.fintrack.ui.MonthSelector
 import com.estudo.fintrack.ui.ScreenContainer
+import com.estudo.fintrack.ui.ScreenHeader
 import com.estudo.fintrack.ui.SummaryScreen
 import com.estudo.fintrack.ui.theme.FinTrackTheme
 
@@ -215,19 +216,17 @@ fun App(driverFactory: DatabaseDriverFactory) {
                         }
                         2 -> {
 
-                            Text(
-                                "Presupuestos",
-                                style = MaterialTheme.typography.titleLarge,
-                                modifier = Modifier.padding(vertical = 16.dp)
+                            ScreenHeader(
+                                title = "Presupuestos",
+                                subtitle = "Límites de gasto del mes actual",
                             )
                             BudgetList(budgetState.items, onDelete = { id -> deletingBudgetId  = id},modifier = Modifier.weight(1f))
 
                         }
                         3 -> {
-                            Text(
-                                "Metas",
-                                style = MaterialTheme.typography.titleLarge,
-                                modifier = Modifier.padding(vertical = 16.dp)
+                            ScreenHeader(
+                                title = "Metas de ahorro",
+                                subtitle = "Lo que vas apartando para tus objetivos",
                             )
                             GoalList(goalState.items, onContribute = { id -> contributingGoalId = id },onDelete = {id -> deletingGoalId = id},modifier = Modifier.weight(1f))
 

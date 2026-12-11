@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.estudo.fintrack.presentation.TransactionItemUi
+import com.estudo.fintrack.ui.theme.categoryColor
 import com.estudo.fintrack.ui.theme.incomeColor
 
 
@@ -36,10 +37,10 @@ fun TransactionRow(item: TransactionItemUi, onDelete: () -> Unit) {
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                    .background(categoryColor(item.title).copy(alpha = 0.18f)),
                 contentAlignment = Alignment.Center,
             ) {
-                Text( item.title.take(1))
+                Text( item.title.take(1), color = categoryColor(item.title))
             }
 
             Spacer(modifier = Modifier.width(12.dp))

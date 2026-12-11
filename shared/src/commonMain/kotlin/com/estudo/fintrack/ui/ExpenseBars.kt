@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.estudo.fintrack.presentation.ExpenseBarUi
+import com.estudo.fintrack.ui.theme.categoryColor
 
 @Composable
 fun ExpenseBars(items: List<ExpenseBarUi>, modifier: Modifier){
@@ -36,7 +37,7 @@ fun ExpenseBars(items: List<ExpenseBarUi>, modifier: Modifier){
                         progress = item.fraction,
                         modifier = Modifier.fillMaxWidth()
                             .padding(top = 4.dp),
-                        color = MaterialTheme.colorScheme.primary
+                        color = categoryColor(item.categoryName)
                     )
 
                 }

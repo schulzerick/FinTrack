@@ -61,12 +61,10 @@ fun SummaryScreen(
             }
         }
 
-        Text(
-            "Gasto por categoría",
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(top = 20.dp, bottom = 4.dp),
+        ScreenHeader(
+            title = "Reparto del gasto",
+            subtitle = "En qué se fue tu dinero este mes",
         )
-
-        ExpenseBars(categoryBars, modifier = Modifier.weight(1f))
+        SpendingBreakdown(categoryBars, modifier = Modifier.weight(1f))
     }
 }
