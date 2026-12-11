@@ -29,7 +29,7 @@ fun GoalRow(item: GoalItemUi, onContribute: () -> Unit, onDelete: () -> Unit) {
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(item.name, style = MaterialTheme.typography.bodyLarge)
                 Text("${item.saved} / ${item.target}", color = color)
@@ -51,7 +51,8 @@ fun GoalRow(item: GoalItemUi, onContribute: () -> Unit, onDelete: () -> Unit) {
                 modifier = Modifier.padding(top = 4.dp),
             )
 
-            Row {
+            Row (modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End){
                 TextButton(onClick = onContribute) {
                     Text("Aportar")
                 }
