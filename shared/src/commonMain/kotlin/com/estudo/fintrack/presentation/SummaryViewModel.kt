@@ -34,6 +34,7 @@ class SummaryViewModel(
             income = formatCents(summary.totalIncomeCents),
             expense = formatCents(summary.totalExpenseCents),
             balance = formatCents(summary.balance),
+            balanceIsNegative = (summary.balance < 0)
         )
     }
 }

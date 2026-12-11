@@ -4,9 +4,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
@@ -141,11 +143,54 @@ fun App(driverFactory: DatabaseDriverFactory) {
 
             val month by monthSelection.month.collectAsStateWithLifecycle()
 
-            Column(modifier = Modifier.fillMaxSize()) {
+            Scaffold(
+                bottomBar = {
+                    NavigationBar {
+                        NavigationBarItem(
+                            selected = selectedTab == 0,
+                            onClick = {selectedTab = 0},
+                            icon = {Text("▤")},
+                            label = {Text("Resumen")}
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == 1,
+                            onClick = {selectedTab = 1},
+                            icon = {Text("▤")},
+                            label = {Text("Movimientos")}
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == 2,
+                            onClick = {selectedTab = 2},
+                            icon = {Text("▤")},
+                            label = {Text("Presupuestos")}
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == 3,
+                            onClick = {selectedTab = 3},
+                            icon = {Text("▤")},
+                            label = {Text("Metas")}
+                        )
+                    }
 
-
-
-                Column(modifier = Modifier.weight(1f).padding(16.dp)) {
+                },
+                floatingActionButton = {
+                    if(selectedTab != 0){
+                        FloatingActionButton(
+                            onClick ={
+                                when(selectedTab){
+                                    1 -> showForm = true
+                                    2 -> showBudgetForm = true
+                                    3 -> showGoalForm = true
+                                }
+                            }
+                        ){
+                            Text("+",
+                                style = MaterialTheme.typography.headlineMedium)
+                        }
+                    }
+                },
+            ){innerPadding ->
+                Column(modifier = Modifier.padding(innerPadding).padding(16.dp)) {
                     when (selectedTab) {
 
                         0 ->{
@@ -165,25 +210,13 @@ fun App(driverFactory: DatabaseDriverFactory) {
                                 onNext = monthSelection::next,
                             )
 
-
-                            Button(onClick = { showForm = true}) {
-                                Text("Nuevo movimiento")
-                            }
-
                             TransactionList(transactionState.items, modifier = Modifier.weight(1f), onDelete = {id -> deletingTransactionId = id})
                         }
                         2 -> {
-                            Button(onClick = { showBudgetForm = true }) {
-                                Text("Nuevo presupuesto")
-                            }
-
                             BudgetList(budgetState.items, onDelete = { id -> deletingBudgetId  = id},modifier = Modifier.weight(1f))
 
                         }
                         3 -> {
-                            Button(onClick = {showGoalForm = true}){
-                                Text("Nueva meta")
-                            }
 
                             GoalList(goalState.items, onContribute = { id -> contributingGoalId = id },onDelete = {id -> deletingGoalId = id},modifier = Modifier.weight(1f))
 
@@ -192,41 +225,8 @@ fun App(driverFactory: DatabaseDriverFactory) {
                     }
                 }
 
-                NavigationBar {
-                    NavigationBarItem(
-                        selected = selectedTab == 0,
-                        onClick = {selectedTab = 0},
-                        icon = {Text("▤")},
-                        label = {Text("Resumen")}
-                    )
-
-                    NavigationBarItem(
-                        selected = selectedTab == 1,
-                        onClick = {selectedTab = 1},
-                        icon = {Text("▤")},
-                        label = {Text("Movimientos")}
-                    )
-                    NavigationBarItem(
-                        selected = selectedTab == 2,
-                        onClick = {selectedTab = 2},
-                        icon = {Text("▤")},
-                        label = {Text("Presupuestos")}
-                    )
-                    NavigationBarItem(
-                        selected = selectedTab == 3,
-                        onClick = {selectedTab = 3},
-                        icon = {Text("▤")},
-                        label = {Text("Metas")}
-                    )
-
-
-                }
-
 
             }
-
-
-
 
             if(showForm){
                 TransactionFormDialog(
@@ -239,8 +239,6 @@ fun App(driverFactory: DatabaseDriverFactory) {
                     onDismiss = { showForm = false},
                 )
             }
-
-
 
             val goalId = contributingGoalId
             if (goalId != null) {
@@ -287,7 +285,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
                     },
                     onDismiss = { deletingBudgetId = null },
 
-                )
+                    )
             }
 
             val goalToDelete = deletingGoalId
@@ -317,7 +315,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
                     },
                     onDismiss = {deletingTransactionId = null},
 
-                )
+                    )
             }
         }
     }

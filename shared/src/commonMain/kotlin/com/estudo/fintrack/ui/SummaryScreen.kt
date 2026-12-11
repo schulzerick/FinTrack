@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.estudo.fintrack.presentation.ExpenseBarUi
 import com.estudo.fintrack.presentation.SummaryUiState
+import com.estudo.fintrack.ui.theme.expenseColor
 
 @Composable
 fun SummaryScreen(
@@ -33,8 +34,9 @@ fun SummaryScreen(
                 Text("Balance del mes")
                 Text(
                     text = summary.balance,
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.displaySmall,
+                    color = if (summary.balanceIsNegative) expenseColor()
+                    else MaterialTheme.colorScheme.onSurface ,
                 )
             }
         }

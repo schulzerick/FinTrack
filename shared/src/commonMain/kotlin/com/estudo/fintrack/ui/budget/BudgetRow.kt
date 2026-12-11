@@ -18,13 +18,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.estudo.fintrack.domain.model.BudgetLevel
 import com.estudo.fintrack.presentation.BudgetItemUi
+import com.estudo.fintrack.ui.theme.warningColor
 
 @Composable
 fun BudgetRow(item: BudgetItemUi, onDelete: () -> Unit) {
 
     val color = when(item.level){
         BudgetLevel.OK -> MaterialTheme.colorScheme.primary
-        BudgetLevel.WARNING -> Color(0xFFF9A825)
+        BudgetLevel.WARNING -> warningColor()
         BudgetLevel.EXCEEDED -> MaterialTheme.colorScheme.error
     }
 
