@@ -190,7 +190,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
                     }
                 },
             ){innerPadding ->
-                Column(modifier = Modifier.padding(innerPadding).padding(16.dp)) {
+                Column(modifier = Modifier.padding(innerPadding).padding(16.dp).fillMaxSize()) {
                     when (selectedTab) {
 
                         0 ->{
@@ -213,11 +213,21 @@ fun App(driverFactory: DatabaseDriverFactory) {
                             TransactionList(transactionState.items, modifier = Modifier.weight(1f), onDelete = {id -> deletingTransactionId = id})
                         }
                         2 -> {
+
+                            Text(
+                                "Presupuestos",
+                                style = MaterialTheme.typography.titleLarge,
+                                modifier = Modifier.padding(vertical = 16.dp)
+                            )
                             BudgetList(budgetState.items, onDelete = { id -> deletingBudgetId  = id},modifier = Modifier.weight(1f))
 
                         }
                         3 -> {
-
+                            Text(
+                                "Metas",
+                                style = MaterialTheme.typography.titleLarge,
+                                modifier = Modifier.padding(vertical = 16.dp)
+                            )
                             GoalList(goalState.items, onContribute = { id -> contributingGoalId = id },onDelete = {id -> deletingGoalId = id},modifier = Modifier.weight(1f))
 
                         }
@@ -251,7 +261,6 @@ fun App(driverFactory: DatabaseDriverFactory) {
                     onDismiss = { contributingGoalId = null },
                 )
             }
-
 
             if (showBudgetForm) {
                 BudgetFormDialog(
