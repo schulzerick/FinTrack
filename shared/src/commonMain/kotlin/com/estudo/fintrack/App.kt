@@ -52,6 +52,7 @@ import com.estudo.fintrack.ui.ExpenseBars
 import com.estudo.fintrack.ui.GoalFormDialog
 import com.estudo.fintrack.ui.GoalList
 import com.estudo.fintrack.ui.MonthSelector
+import com.estudo.fintrack.ui.ScreenContainer
 import com.estudo.fintrack.ui.SummaryScreen
 import com.estudo.fintrack.ui.theme.FinTrackTheme
 
@@ -190,7 +191,7 @@ fun App(driverFactory: DatabaseDriverFactory) {
                     }
                 },
             ){innerPadding ->
-                Column(modifier = Modifier.padding(innerPadding).padding(16.dp).fillMaxSize()) {
+                ScreenContainer(modifier = Modifier.padding(innerPadding)) {
                     when (selectedTab) {
 
                         0 ->{
