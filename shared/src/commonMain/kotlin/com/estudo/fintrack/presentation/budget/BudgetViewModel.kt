@@ -43,6 +43,10 @@ class BudgetViewModel(
                     limit = formatCents(budget.limitCents),
                     progress = progress,
                     level = status.level,
+                    remaining = budgetRemainingText(status.spentCents, budget.limitCents),
+                    detail = budgetDetailText(status.spentCents, budget.limitCents),
+                    statusLabel = budgetStatusLabel(status.spentCents, budget.limitCents),
+                    barFraction = budgetBarFraction(status.spentCents, budget.limitCents),
                 )
         }
 
