@@ -28,6 +28,8 @@ class SavingsGoalViewModel(
                         percent = progress.percent,
                         progress = progress.percent / 100f,
                         complete = progress.completed,
+                        detail = goalDetailText(goal.savedCents, goal.targetCents),
+                        remaining = goalRemainingText(goal.savedCents, goal.targetCents),
                     )
             })
         }
