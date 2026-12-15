@@ -1,17 +1,13 @@
 package com.estudo.fintrack
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,7 +17,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.estudo.fintrack.data.DatabaseDriverFactory
@@ -31,11 +26,6 @@ import com.estudo.fintrack.data.SqlDelightSavingsGoalRepository
 import com.estudo.fintrack.data.SqlDelightTransactionRepository
 import com.estudo.fintrack.db.FinTrackDatabase
 import com.estudo.fintrack.domain.usecase.SeedDefaultCategoriesUseCase
-import com.estudo.fintrack.presentation.SummaryViewModel
-import com.estudo.fintrack.presentation.TransactionFormViewModel
-import com.estudo.fintrack.presentation.TransactionViewModel
-import com.estudo.fintrack.ui.TransactionFormDialog
-import com.estudo.fintrack.ui.TransactionList
 import com.estudo.fintrack.presentation.BudgetFormViewModel
 import com.estudo.fintrack.presentation.BudgetViewModel
 import com.estudo.fintrack.presentation.ExpensesChartViewModel
@@ -43,18 +33,22 @@ import com.estudo.fintrack.presentation.GoalContributeViewModel
 import com.estudo.fintrack.presentation.GoalFormViewModel
 import com.estudo.fintrack.presentation.MonthSelection
 import com.estudo.fintrack.presentation.SavingsGoalViewModel
+import com.estudo.fintrack.presentation.SummaryViewModel
+import com.estudo.fintrack.presentation.TransactionFormViewModel
+import com.estudo.fintrack.presentation.TransactionViewModel
 import com.estudo.fintrack.presentation.toLabel
 import com.estudo.fintrack.ui.BudgetFormDialog
 import com.estudo.fintrack.ui.BudgetList
 import com.estudo.fintrack.ui.ConfirmDialog
 import com.estudo.fintrack.ui.ContributeDialog
-import com.estudo.fintrack.ui.ExpenseBars
 import com.estudo.fintrack.ui.GoalFormDialog
 import com.estudo.fintrack.ui.GoalList
 import com.estudo.fintrack.ui.MonthSelector
 import com.estudo.fintrack.ui.ScreenContainer
 import com.estudo.fintrack.ui.ScreenHeader
 import com.estudo.fintrack.ui.SummaryScreen
+import com.estudo.fintrack.ui.TransactionFormDialog
+import com.estudo.fintrack.ui.TransactionList
 import com.estudo.fintrack.ui.theme.FinTrackTheme
 
 

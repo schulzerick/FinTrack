@@ -9,19 +9,20 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.estudo.fintrack.presentation.GoalItemUi
+import com.estudo.fintrack.ui.theme.incomeColor
 
 @Composable
 fun GoalRow(item: GoalItemUi, onContribute: () -> Unit, onDelete: () -> Unit) {
 
     val color = if(item.complete){
-        MaterialTheme.colorScheme.primary
+        incomeColor()
     }else{
-        MaterialTheme.colorScheme.secondary
+        MaterialTheme.colorScheme.primary
     }
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -31,8 +32,17 @@ fun GoalRow(item: GoalItemUi, onContribute: () -> Unit, onDelete: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(item.name, style = MaterialTheme.typography.bodyLarge)
-                Text("${item.saved} / ${item.target}", color = color)
+                Column {
+                    Text(item.name, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        item.detail,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Text("${item.percent} %",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = color)
             }
 
             ProgressBar(
@@ -42,12 +52,10 @@ fun GoalRow(item: GoalItemUi, onContribute: () -> Unit, onDelete: () -> Unit) {
             )
 
             Text(
-                text = if(item.complete){
-                    "¡Conseguida!"
-                }else{
-                    "${item.percent} %"
-                },
+                text = item.remaining,
                 style = MaterialTheme.typography.bodySmall,
+                color = if (item.complete) color else
+                    MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp),
             )
 
@@ -56,9 +64,7 @@ fun GoalRow(item: GoalItemUi, onContribute: () -> Unit, onDelete: () -> Unit) {
                 FilledTonalButton(onClick = onContribute) {
                     Text("Aportar")
                 }
-                TextButton(onClick = onDelete) {
-                    Text("Borrar")
-                }
+                DeleteButton (onDelete)
             }
         }
     }

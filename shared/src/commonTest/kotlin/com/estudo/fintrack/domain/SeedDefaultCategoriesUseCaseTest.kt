@@ -1,15 +1,10 @@
 package com.estudo.fintrack.domain
 
 import com.estudo.fintrack.FakeCategoryRepository
-import com.estudo.fintrack.data.toDomain
-import com.estudo.fintrack.db.TransactionEntity
 import com.estudo.fintrack.domain.model.Category
-import com.estudo.fintrack.domain.model.MovementType
-import com.estudo.fintrack.domain.model.Transaction
 import com.estudo.fintrack.domain.usecase.SeedDefaultCategoriesUseCase
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
