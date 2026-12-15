@@ -123,6 +123,29 @@ Documentos relacionados: [planificacion.md](planificacion.md) · [tests/](tests/
 
 ---
 
+## Bloque 5 — Presupuestos, metas y borrado con confirmación
+
+- **Presupuesto** = límite mensual de una categoría (`BudgetEntity`, `categoryId` único). Siempre se calcula sobre el **mes actual**; por eso Presupuestos y Metas no llevan selector de mes (decisión deliberada).
+- **Estado de presupuesto** (`CalculateBudgetStatusUseCase`): menos del 80 % → bien; de 80 % a 99 % → cerca; 100 % exacto → agotado; más → superado. Se compara con enteros (`gastado * 100 >= limite * 80`) para no usar decimales.
+- **Meta de ahorro** (`SavingsGoalEntity`): `savedCents` empieza en 0; un **aporte** suma a lo guardado. El progreso es `guardado * 100 / objetivo`, tope 100 %.
+- **Borrar con confirmación:** una variable `deletingId: Long?` en `App.kt`; `null` = ningún diálogo; con valor = se muestra `ConfirmDialog`. Un `Long` con valor 0 por defecto abría el diálogo al arrancar: se usa `null` como "nada seleccionado".
+- **Filtro por mes:** `MonthKey(year, month)` + `MonthSelection` (un `StateFlow` compartido por los ViewModels). `combine(transacciones, mes)` recalcula todo al cambiar de mes.
+
+## Bloque 6 — Gráfico de gasto y tema
+
+- **Gasto por categoría** (`CalculateExpensesByCategoryUseCase`): filtra gastos del mes, agrupa por categoría, suma y ordena de mayor a menor.
+- **Error de concepto corregido:** las barras se medían contra la categoría mayor (la mayor siempre al 100 %). Ahora cada barra mide su parte del **total del mes** y se muestra el porcentaje.
+- **Tema:** `FinTrackTheme` con `DarkColors`/`LightColors` y `isSystemInDarkTheme()`. Colores con significado propio como funciones (`incomeColor()`, `expenseColor()`, `warningColor()`). Tipografía en `FinTypography`.
+- **Colores por categoría** fijos (`categoryColor(name)`): la misma categoría tiene el mismo color en todas las pantallas.
+
+## Bloque 7 — Rediseño visual
+
+- Se pidió un rediseño a un asistente de diseño con capturas de la app. Dos rondas: la primera pulió paleta y tipografía; la segunda detectó que **tres conceptos distintos usaban la misma barra** y confundían.
+- Regla resultante: *cada significado tiene su forma*. Reparto del gasto → barra apilada con leyenda; presupuesto → barra con marca de límite + "Quedan X" + etiqueta de estado; meta → barra violeta con "Faltan X".
+- Piezas: `ScreenContainer` (ancho máximo 720 dp, centrado), `ScreenHeader` (título + subtítulo gris), `ProgressBar` propia (la de Material 3 dibuja un hueco y un punto final que parecían dos barras), `DeleteButton` discreto en gris, `NavigationBar` inferior con `FloatingActionButton`.
+- **Lógica de textos separada de la UI y con tests** (`BudgetTexts`, `GoalTexts`): la pantalla solo pinta cadenas ya formadas.
+- Calendario real del rediseño: 10-11 dic.
+
 ## Criterios de diseño
 
 **¿Clase o función suelta?** Una clase aporta algo cuando (1) guarda estado entre llamadas, (2) cumple un contrato o debe ser sustituible, o (3) recibe dependencias por constructor que usa en varias funciones. Si ninguna se cumple, una función suelta es suficiente.
@@ -163,6 +186,13 @@ Documentos relacionados: [planificacion.md](planificacion.md) · [tests/](tests/
 | Dos campos en lambdas separadas por una coma dentro de `text = { }` | Los hijos de un contenedor se separan con saltos de línea, no con comas |
 | `onClick` con `->` | La flecha solo se usa si la lambda recibe parámetros |
 | Variable declarada después de usarla (`showForm`) | Kotlin lee de arriba abajo: se declara antes |
+| Versión de `kotlinx-datetime` (0.6.2) distinta de la que trae Material 3 (0.7.1): `NoClassDefFoundError: Clock$System` al ejecutar | Compila pero falla en ejecución. Se alinea la versión y se usa `kotlin.time.Clock` |
+| Código generado de SQLDelight obsoleto y `fintrack.db` creado antes de las tablas | Regenerar; la BD de Desktop solo crea tablas si el archivo es nuevo (en una app real, migraciones) |
+| Auto-imports erróneos: `java.awt.Color`, `java.lang.reflect.Modifier`, `androidx.annotation.ArrayRes` | En `commonMain`, cualquier import de `java`, `javafx`, `jdk` o `androidx.annotation` es un error |
+| Colores con sintaxis HTML (`Color(#F5B841)`) | En Compose: `Color(0xFFF5B841)` (`0x` + alfa `FF` + RGB) |
+| Contenido del `Scaffold` fuera de su lambda y falta de `innerPadding` | El contenido va dentro de `{ innerPadding -> ... }` y se aplica ese padding |
+| Una `when` sin asignaciones en el `onClick` del botón flotante | Nombrar una variable no hace nada; hay que asignarla (`showForm = true`) |
+| Una barra al 100 % de "Hogar" con 50 € gastados | No era un fallo de datos, era un diseño que medía contra la mayor categoría |
 
 ---
 
@@ -176,3 +206,6 @@ Documentos relacionados: [planificacion.md](planificacion.md) · [tests/](tests/
 - **Corrutina:** código que puede pausarse sin bloquear el hilo.
 - **Repositorio:** capa que oculta de dónde vienen los datos.
 - **Caso de uso:** una acción del negocio encapsulada en una clase pequeña.
+- **`combine`:** une varios `Flow` y emite un resultado nuevo cuando cualquiera cambia.
+- **`innerPadding`:** margen que el `Scaffold` reserva para barras y botones; el contenido debe aplicarlo.
+- **Marca de límite:** línea en la barra de un presupuesto que señala el punto a partir del cual se está "cerca".

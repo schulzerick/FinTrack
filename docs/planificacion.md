@@ -1,6 +1,6 @@
 # Planificación del proyecto FinTrack
 
-**Fecha límite de entrega:** jueves 31 de diciembre de 2026.
+**Fecha límite de entrega original:** jueves 31 de diciembre de 2026. La entrega efectiva se ajustó al **14 de diciembre de 2026** (confirmar si se amplió).
 **Dedicación máxima:** 4 horas por semana. La semana del 19 de octubre no hay otras entregas, así que se puede dedicar más (estimado: unas 6 h).
 
 > Las horas son **estimaciones** basadas en el ritmo real de las primeras sesiones (cada tarea pequeña ronda los 30-60 minutos). Se revisan al cierre de cada bloque.
@@ -47,4 +47,12 @@ El orden pone **antes lo evaluable** (movimientos, presupuestos, objetivos de ah
 
 | Fecha | Horas usadas | Nota |
 |---|---|---|
-| 22 oct | — | Plan creado |
+| 22 oct | — | Plan creado; proyecto inicial y SQLDelight |
+| 29 oct | — | BD conectada y lista de transacciones (Bloques A y B) |
+| 3-19 nov | — | Categorías, parser de céntimos, formulario, presupuestos y metas (Bloques B y D) |
+| 26 nov | — | Navegación por pestañas (Bloque C) |
+| 4-5 dic | — | Aportes, borrado con confirmación, filtro por mes |
+| 10-11 dic | — | Gráfico de gasto, tema claro/oscuro y rediseño visual (Bloque F) |
+| 12-15 dic | — | Tarjetas de presupuesto y meta, limpieza, prueba en Android, memoria (Bloque M) |
+
+**Balance:** el núcleo (movimientos, presupuestos, metas) se terminó antes del pulido, como se planeó. Koin (Bloque E) se recortó, tal como estaba previsto. Los plazos reales se concentraron en noviembre y diciembre; el ritmo de 4 h/semana se superó en las semanas de rediseño.
