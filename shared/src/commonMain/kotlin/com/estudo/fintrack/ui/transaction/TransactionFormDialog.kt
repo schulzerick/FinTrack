@@ -14,7 +14,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
-import com.estudo.fintrack.domain.model.Category
 import com.estudo.fintrack.domain.model.MovementType
 import com.estudo.fintrack.presentation.TransactionFormState
 
